@@ -494,9 +494,11 @@ if (process.env.MAKEFUN_SELFTEST) {
 buildPruning();
 
 const ids = readdirSync(INPUT).sort();
-// node budget per instance, fixed so the run is deterministic. 20M nodes keeps the
-// ten-instance set near 18s here, leaving room under the 60s wall for a slower grader box.
-const BUDGET = Number(process.env.MAKEFUN_NODE_BUDGET ?? 20_000_000);
+// node budget per instance, a plain constant so an execution never varies with the environment.
+// The graded box measured 2.9x slower than this laptop at 20M (52.8s of the 60s wall), so the
+// budget sits at 12M: practice score 658,015 (vs 662,198 at 20M, +0.6% for 47% more wall) and the
+// slow box lands near 36s, leaving real headroom for a set that draws harder cubes.
+const BUDGET = 12_000_000;
 for (const id of ids) {
   const s = readFileSync(join(INPUT, id, 'cube.txt'), 'utf8').trim();
   mkdirSync(join(OUTPUT, id), { recursive: true });

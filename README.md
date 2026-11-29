@@ -3,7 +3,9 @@
 A two-phase solver for the 3x3x3 cube, written for make.fun's
 [rubiks-cube-solver-01](https://make.fun/c/rubiks-cube-solver-01-run-20261129) bounty.
 
-[![make.fun reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/jinsw96/rubiks-cube-solver/reward.svg)](https://make.fun/c/rubiks-cube-solver-01-run-20261129)
+[![make.fun bounty](https://make.fun/badge/rubiks-cube-solver-01-run-20261129.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![rank](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/jinsw96/rubiks-cube-solver/rank.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
+[![reward](https://make.fun/badge/rubiks-cube-solver-01-run-20261129/jinsw96/rubiks-cube-solver/reward.svg)](https://make.fun/bounty/rubiks-cube-solver-01-run-20261129)
 
 `node main.ts` reads `/input/i001..i010/cube.txt` (54 facelets) and writes a
 move string to `/output/<id>/solution.txt`. Coordinates: corner orientation

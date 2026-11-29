@@ -494,8 +494,9 @@ if (process.env.MAKEFUN_SELFTEST) {
 buildPruning();
 
 const ids = readdirSync(INPUT).sort();
-// node budget per instance, fixed so the run is deterministic
-const BUDGET = Number(process.env.MAKEFUN_NODE_BUDGET ?? 12_000_000);
+// node budget per instance, fixed so the run is deterministic. 20M nodes keeps the
+// ten-instance set near 18s here, leaving room under the 60s wall for a slower grader box.
+const BUDGET = Number(process.env.MAKEFUN_NODE_BUDGET ?? 20_000_000);
 for (const id of ids) {
   const s = readFileSync(join(INPUT, id, 'cube.txt'), 'utf8').trim();
   mkdirSync(join(OUTPUT, id), { recursive: true });
